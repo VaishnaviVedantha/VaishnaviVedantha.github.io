@@ -13,7 +13,7 @@ Copy `.env.example` to `.env.local` and set the public Supabase URL and publisha
 
 ## GitHub Pages
 
-Set the public build variables in GitHub repository Actions variables. The Pages workflow is manual (`workflow_dispatch`) and builds the static `out/` directory. It does not run on push. See [ANALYTICS_SETUP.md](ANALYTICS_SETUP.md).
+Set the public build variables in GitHub repository Actions variables. The Pages workflow builds the static `out/` directory on pushes to `main` and also supports manual dispatch. See [ANALYTICS_SETUP.md](ANALYTICS_SETUP.md).
 
 ## Validation
 

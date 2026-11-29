@@ -7,7 +7,7 @@ The public Next.js export calls Supabase Edge Functions. No service-role key or 
 3. Keep the existing analytics migrations applied. The event table remains RLS-protected, and only the service role writes events or reads the private report RPC.
 4. Configure Supabase Auth URL settings for the GitHub Pages site. Use password sign-in with public sign-ups disabled; create the owner account in Supabase Auth and set its UUID as the Edge Function secret `ADMIN_USER_ID`.
 5. Add GitHub repository Actions variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`, and `NEXT_PUBLIC_CONTACT_EMAIL`. These are build-time public values. Never add the service-role key or `ADMIN_USER_ID` to GitHub variables/secrets or any `NEXT_PUBLIC_*` variable.
-6. In repository Settings → Pages, select GitHub Actions. Run the `GitHub Pages` workflow manually when ready; it is intentionally not triggered by pushes.
+6. In repository Settings → Pages, select GitHub Actions. The `GitHub Pages` workflow deploys on pushes to `main`; you can also run it manually with `workflow_dispatch`.
 
 `next.config.ts` derives a project-site base path from `GITHUB_REPOSITORY`. For an `owner.github.io` repository it keeps root paths; for another repository it uses `/<repository>`. Local builds use root paths. Static routes are exported for `/admin/login` and `/admin/analytics`, including clean URL files for refreshes.
 
