@@ -1,0 +1,80 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+
+const lines = [
+  "$ initializing portfolio...",
+  "✓ Loading developer profile...",
+  "✓ Welcome, visitor!",
+];
+
+type IntroTerminalGateProps = {
+  active: boolean;
+  replayKey: number;
+  onType: () => void;
+  onComplete: () => void;
+};
+
+export function IntroTerminalGate({ active, replayKey, onType, onComplete }: IntroTerminalGateProps) {
+  const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(true);
+  const [displayedLines, setDisplayedLines] = useState(["$"]);
+
+  useEffect(() => {
+    if (!active) return;
+    let cancelled = false;
+    const timers = new Set<number>();
+    const wait = (duration: number) => new Promise<void>((resolve) => {
+      const timer = window.setTimeout(() => {
+        timers.delete(timer);
+        resolve();
+      }, duration);
+      timers.add(timer);
+    });
+
+    async function play() {
+      setVisible(true);
+      if (reduced) {
+        setDisplayedLines(lines);
+        await wait(300);
+      } else {
+        for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+          const line = lines[lineIndex];
+          for (let characterIndex = 1; characterIndex <= line.length; characterIndex += 1) {
+            if (cancelled) return;
+            setDisplayedLines((current) => [...current.slice(0, lineIndex), line.slice(0, characterIndex)]);
+            onType();
+            await wait(30);
+          }
+          if (lineIndex < lines.length - 1) await wait(120);
+        }
+        await wait(220);
+      }
+      if (!cancelled) setVisible(false);
+    }
+
+    void play();
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
+  }, [active, onType, reduced, replayKey]);
+
+  return (
+    <AnimatePresence onExitComplete={onComplete}>
+      {visible && (
+        <motion.div className="intro-screen" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.35 }} role="status" aria-live="polite">
+          <div className="intro-terminal">
+            <div className="terminal-bar" aria-hidden="true"><i /> <i /> <i /><span>portfolio — zsh</span></div>
+            <div className="intro-content">
+              {displayedLines.map((line, index) => <p key={index}>{line}{index === displayedLines.length - 1 && <span className="cursor" aria-hidden="true" />}</p>)}
+            </div>
+            {active && <button className="skip-intro" type="button" onClick={() => setVisible(false)}>Skip Intro</button>}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
