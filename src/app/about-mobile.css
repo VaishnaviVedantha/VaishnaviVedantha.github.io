@@ -1,0 +1,74 @@
+.about-section,
+.about-shell,
+.about-copy,
+.about-editor,
+.about-code,
+.about-code-content {
+  min-width: 0;
+}
+
+.about-code {
+  overflow-x: clip;
+}
+
+.about-code-content {
+  width: 100%;
+}
+
+.about-code-content p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .about-section {
+    padding: 5rem 1rem;
+  }
+
+  .about-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .about-visual {
+    min-height: min(58vw, 17rem);
+  }
+
+  .about-avatar {
+    width: min(72vw, 17rem);
+  }
+
+  .about-orbit-one {
+    width: min(82vw, 18rem);
+    height: min(82vw, 18rem);
+  }
+
+  .about-orbit-two {
+    width: min(96vw, 22rem);
+    height: min(96vw, 22rem);
+  }
+
+  .about-copy h2 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.65rem, 9vw, 2.2rem);
+  }
+
+  .about-editor {
+    width: 100%;
+  }
+
+  .about-code {
+    padding: 1rem .75rem 1.2rem;
+    font-size: clamp(.62rem, 3.1vw, .78rem);
+    line-height: 1.65;
+  }
+
+  .about-lines {
+    min-width: 1.45rem;
+    padding-right: .55rem;
+  }
+
+  .about-editor-bar {
+    padding: .7rem .75rem;
+  }
+}
