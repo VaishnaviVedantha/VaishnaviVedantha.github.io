@@ -65,6 +65,19 @@ export function ProjectsSection() {
   const visibleProjects = useMemo(() => projects.filter((project) => filter === "All" || (filter === "Featured" ? project.featured : project.categories.includes(filter))), [filter]);
 
   useEffect(() => {
+    const openProject = (event: Event) => {
+      const projectId = (event as CustomEvent<{ id?: string }>).detail?.id;
+      const project = projects.find((item) => item.id === projectId);
+      if (!project) return;
+      openerRef.current = document.querySelector<HTMLButtonElement>(".command-toggle");
+      setFilter("All");
+      setSelected(project);
+    };
+    window.addEventListener("portfolio:open-project", openProject);
+    return () => window.removeEventListener("portfolio:open-project", openProject);
+  }, []);
+
+  useEffect(() => {
     if (!selected) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";

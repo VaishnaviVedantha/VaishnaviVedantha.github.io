@@ -24,6 +24,11 @@ body {
   font-family: var(--font-space-grotesk), sans-serif;
 }
 
+.portfolio-content.is-intro-active {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--background);

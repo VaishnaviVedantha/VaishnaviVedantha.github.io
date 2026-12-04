@@ -12,14 +12,34 @@ const lines = [
 type IntroTerminalGateProps = {
   active: boolean;
   replayKey: number;
+  soundEnabled: boolean;
+  soundPreferenceSaved: boolean;
+  onEnableSound: () => Promise<boolean>;
+  onStayMuted: () => void;
   onType: () => void;
   onComplete: () => void;
 };
 
-export function IntroTerminalGate({ active, replayKey, onType, onComplete }: IntroTerminalGateProps) {
+export function IntroTerminalGate({ active, replayKey, soundEnabled, soundPreferenceSaved, onEnableSound, onStayMuted, onType, onComplete }: IntroTerminalGateProps) {
   const reduced = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [displayedLines, setDisplayedLines] = useState(["$"]);
+  const [soundBusy, setSoundBusy] = useState(false);
+  const [soundMessage, setSoundMessage] = useState("");
+
+  async function enableSound() {
+    if (soundBusy || soundEnabled) return;
+    setSoundBusy(true);
+    setSoundMessage("");
+    try {
+      const enabled = await onEnableSound();
+      setSoundMessage(enabled ? "Typing sound enabled." : "Sound could not start. You can try again.");
+    } catch {
+      setSoundMessage("Sound could not start. You can try again.");
+    } finally {
+      setSoundBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (!active) return;
@@ -65,13 +85,23 @@ export function IntroTerminalGate({ active, replayKey, onType, onComplete }: Int
   return (
     <AnimatePresence onExitComplete={onComplete}>
       {visible && (
-        <motion.div className="intro-screen" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.35 }} role="status" aria-live="polite">
+        <motion.div className="intro-screen" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.35 }}>
           <div className="intro-terminal">
             <div className="terminal-bar" aria-hidden="true"><i /> <i /> <i /><span>portfolio — zsh</span></div>
             <div className="intro-content">
               {displayedLines.map((line, index) => <p key={index}>{line}{index === displayedLines.length - 1 && <span className="cursor" aria-hidden="true" />}</p>)}
             </div>
-            {active && <button className="skip-intro" type="button" onClick={() => setVisible(false)}>Skip Intro</button>}
+            {active && <div className="intro-sound-controls" role="group" aria-label="Typing sound preference">
+              <button type="button" className="intro-sound-enable" onClick={() => void enableSound()} disabled={soundBusy || soundEnabled} aria-pressed={soundEnabled}>
+                {soundBusy ? "Enabling…" : soundEnabled ? "Sound Enabled" : "Enable Sound"}
+              </button>
+              <button type="button" className="intro-sound-muted" onClick={() => { onStayMuted(); setSoundMessage("Typing sound will stay muted."); }} disabled={soundBusy} aria-pressed={!soundEnabled}>
+                Stay Muted
+              </button>
+              <button className="skip-intro" type="button" onClick={() => setVisible(false)}>Skip Intro</button>
+              {soundPreferenceSaved && !soundEnabled && <span className="intro-sound-note">Previously enabled; muted until you choose.</span>}
+              <span className="intro-sound-status" role="status" aria-live="polite">{soundMessage}</span>
+            </div>}
           </div>
         </motion.div>
       )}
