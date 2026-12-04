@@ -6,6 +6,9 @@ import "./projects.css";
 import "./contact.css";
 import "./phase2.css";
 import "./scroll-story.css";
+import "./intro-audio.css";
+import "./responsive.css";
+import "./command-palette.css";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",

@@ -27,7 +27,7 @@ export function ExperienceSection() {
         items.forEach((item, index) => ScrollTrigger.create({ trigger: item, start: "top 55%", end: "bottom 40%", onEnter: () => setActive(index), onEnterBack: () => setActive(index) }));
       });
     }, section);
-    return () => { media.revert(); context.revert(); };
+    return () => context.revert();
   }, [reduced]);
 
   const current = experience[active];

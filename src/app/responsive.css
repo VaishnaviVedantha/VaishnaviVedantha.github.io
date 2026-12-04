@@ -1,0 +1,265 @@
+/* Final responsive refinements shared by the public portfolio and admin screens. */
+.portfolio-content,
+.portfolio-content > *,
+.portfolio-content section,
+.admin-root,
+.admin-main,
+.admin-panel,
+.admin-card {
+  min-width: 0;
+}
+
+.site-header {
+  inset-inline: 0;
+}
+
+.nav-links a[aria-current="location"] {
+  color: var(--accent);
+}
+
+.nav-links a,
+.replay-intro,
+.sound-toggle,
+.command-toggle,
+.menu-toggle,
+.project-filters button,
+.skill-filters button,
+.skill-architecture-node,
+.experience-toggle,
+.project-actions button,
+.project-actions a,
+.project-modal-header button,
+.contact-socials a,
+.copy-email,
+.contact-send,
+.footer-links a,
+.admin-sidebar a,
+.admin-sidebar button,
+.admin-filters button,
+.admin-login-form button {
+  min-height: 2.75rem;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.project-actions button,
+.project-actions a {
+  padding: .45rem .15rem;
+}
+
+.project-modal-header button {
+  width: 2.75rem;
+  flex: 0 0 2.75rem;
+}
+
+.skill-filters button {
+  padding-inline: .85rem;
+}
+
+.contact-form-card input,
+.contact-form-card textarea,
+.admin-login-form input,
+.admin-custom input {
+  min-height: 2.75rem;
+}
+
+.admin-panel th,
+.admin-panel td {
+  overflow-wrap: anywhere;
+}
+
+.admin-table-wrap {
+  overscroll-behavior-inline: contain;
+}
+
+.about-section,
+.skills-section,
+.experience-section,
+.projects-section,
+.contact-section {
+  scroll-margin-top: 5.25rem;
+}
+
+.skill-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  .hero-copy,
+  .editor-wrap {
+    min-width: 0;
+  }
+
+  .editor-wrap {
+    width: min(100%, 35rem);
+  }
+
+  .experience-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-spotlight {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-spotlight .project-preview {
+    width: 100%;
+    min-height: 12rem;
+    flex: 0 0 auto;
+  }
+
+  .about-visual {
+    min-height: min(82vw, 18rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-actions {
+    gap: .2rem;
+  }
+
+  .replay-intro {
+    min-width: 2.75rem;
+    margin-left: .2rem;
+    padding-inline: .38rem;
+  }
+
+  .sound-toggle,
+  .menu-toggle {
+    width: 2.75rem;
+    margin-left: .15rem;
+  }
+
+  .nav-links a {
+    min-height: 2.75rem;
+    padding: .65rem .8rem;
+  }
+
+  .project-modal-backdrop {
+    align-items: start;
+    overflow-y: auto;
+    padding: max(.65rem, env(safe-area-inset-top)) .65rem max(.65rem, env(safe-area-inset-bottom));
+  }
+
+  .project-modal {
+    margin-block: auto;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  .site-header {
+    padding-inline: .55rem;
+  }
+
+  .navbar {
+    gap: .35rem;
+    padding-inline: .6rem;
+  }
+
+  .nav-logo {
+    flex: 0 1 auto;
+    font-size: .78rem;
+    white-space: nowrap;
+  }
+
+  .replay-intro {
+    font-size: .58rem;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+  }
+
+  .admin-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-logo {
+    font-size: .72rem;
+  }
+
+  .replay-intro {
+    min-width: 2.55rem;
+    padding-inline: .28rem;
+  }
+
+  .sound-toggle,
+  .menu-toggle {
+    width: 2.55rem;
+    margin-left: 0;
+  }
+
+  .project-modal-columns {
+    gap: .9rem;
+  }
+
+  .footer-links {
+    gap: .35rem;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .story-rail {
+    display: none;
+  }
+
+  .hero-content {
+    padding-block: 6rem 3.5rem;
+  }
+
+  .editor-wrap {
+    min-height: 18rem;
+  }
+
+  .about-visual {
+    min-height: 17rem;
+  }
+
+  .project-modal-backdrop {
+    align-items: start;
+    overflow-y: auto;
+  }
+
+  .project-modal {
+    margin-block: .5rem;
+  }
+}
+
+@media (hover: none) {
+  .skill-card {
+    transform: none;
+  }
+
+  .project-card:hover,
+  .experience-card:hover,
+  .about-editor:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .nav-links a,
+  .project-card,
+  .project-actions button,
+  .contact-socials a,
+  .footer-links a {
+    transition: none;
+  }
+}
